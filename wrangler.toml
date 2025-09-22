@@ -1,0 +1,18 @@
+name = "ai-task-assistant"
+main = "src/worker/index.ts"
+compatibility_date = "2024-09-22"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "TASK_MEMORY"
+class_name = "TaskMemory"
+
+[[migrations]]
+tag = "v1"
+new_classes = ["TaskMemory"]
+
+[vars]
+ENVIRONMENT = "development"
